@@ -9,6 +9,9 @@
 
 create schema if not exists comanda;
 
+-- policies chamam minha_empresa()/meu_papel() sem prefixo
+set search_path = comanda, public, extensions;
+
 grant usage on schema comanda to anon, authenticated, service_role;
 alter default privileges in schema comanda grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema comanda grant all on sequences to anon, authenticated, service_role;
