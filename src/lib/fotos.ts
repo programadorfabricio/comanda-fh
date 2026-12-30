@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const urlFoto = (caminho: string | null | undefined) => {
   if (!caminho) return null;
   if (/^https:\/\//i.test(caminho)) return caminho;
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/produtos/${caminho}`;
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/comanda-produtos/${caminho}`;
 };
 
 // Diminui a foto no celular antes de enviar (fica leve para o tablet carregar rápido)
@@ -21,11 +21,11 @@ async function reduzir(arquivo: File, lado = 900): Promise<Blob> {
 export async function enviarFoto(supabase: SupabaseClient, empresaId: string, produtoId: string, arquivo: File) {
   const blob = await reduzir(arquivo);
   const caminho = `${empresaId}/${produtoId}-${Date.now()}.jpg`;
-  const { error } = await supabase.storage.from("produtos").upload(caminho, blob, { contentType: "image/jpeg", upsert: true });
+  const { error } = await supabase.storage.from("comanda-produtos").upload(caminho, blob, { contentType: "image/jpeg", upsert: true });
   if (error) throw new Error("Não foi possível enviar a foto.");
   return caminho;
 }
 
 export async function apagarFoto(supabase: SupabaseClient, caminho: string | null | undefined) {
-  if (caminho && !/^https?:\/\//i.test(caminho)) await supabase.storage.from("produtos").remove([caminho]);
+  if (caminho && !/^https?:\/\//i.test(caminho)) await supabase.storage.from("comanda-produtos").remove([caminho]);
 }

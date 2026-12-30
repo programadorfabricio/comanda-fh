@@ -7,6 +7,7 @@ export function criarClienteAdmin() {
   const chave = process.env.SUPABASE_SECRET_KEY;
   if (!chave) return null;
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, chave, {
+    db: { schema: "comanda" },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

@@ -19,7 +19,7 @@ export default function AtualizarAoVivo({ empresaId, tabelas }: { empresaId: str
     };
     let canal = supabase.channel(`pagina-${empresaId}-${chave}`);
     for (const tabela of chave.split(",")) {
-      canal = canal.on("postgres_changes", { event: "*", schema: "public", table: tabela, filter: `empresa_id=eq.${empresaId}` }, atualizar);
+      canal = canal.on("postgres_changes", { event: "*", schema: "comanda", table: tabela, filter: `empresa_id=eq.${empresaId}` }, atualizar);
     }
     canal.subscribe();
     const relogio = setInterval(atualizar, 60_000);

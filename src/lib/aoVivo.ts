@@ -20,7 +20,7 @@ export function useAoVivo(empresaId: string, tabelas: string[], recarregar: () =
     };
     let canal = supabase.channel(`op-${empresaId}-${chave}-${Math.random().toString(36).slice(2, 7)}`);
     for (const tabela of chave.split(",")) {
-      canal = canal.on("postgres_changes", { event: "*", schema: "public", table: tabela, filter: `empresa_id=eq.${empresaId}` }, disparar);
+      canal = canal.on("postgres_changes", { event: "*", schema: "comanda", table: tabela, filter: `empresa_id=eq.${empresaId}` }, disparar);
     }
     canal.subscribe();
     const relogio = setInterval(() => ref.current(), intervalo);
