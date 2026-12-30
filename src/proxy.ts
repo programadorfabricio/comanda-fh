@@ -26,7 +26,9 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const publica = request.nextUrl.pathname.startsWith("/login");
+  const publica =
+    request.nextUrl.pathname.startsWith("/login") ||
+    request.nextUrl.pathname === "/api/keepalive"; // cron anti-pausa, sem sessao
 
   if (!user && !publica) {
     const url = request.nextUrl.clone();
